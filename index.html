@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Surat HIMA BK FIP UPI</title>
+  <style>
+    :root {
+      --bg-page: #f3f6fa;
+      --bg-card: #ffffff;
+      --gray-light: #e2e8f0;
+      --gray-muted: #64748b;
+      --gray-dark: #334155;
+      --pastel-blue: #a7c7e7;
+      --pastel-blue-soft: #e6f0fa;
+      --pastel-blue-dark: #5b8fb9;
+      --text-main: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    /* Header Aplikasi */
+    .app-header {
+      background: linear-gradient(135deg, #ffffff 0%, var(--pastel-blue-soft) 100%);
+      border-bottom: 2px solid var(--pastel-blue);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .app-title h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--gray-dark);
+    }
+
+    .app-title p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--gray-muted);
+    }
+
+    .btn-print {
+      background-color: var(--pastel-blue-dark);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 2px 6px rgba(91, 143, 185, 0.25);
+    }
+
+    .btn-print:hover {
+      background-color: #4879a1;
+    }
+
+    /* Layout Utama */
+    .main-container {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      max-width: 1400px;
+      margin: 20px auto;
+      padding: 0 20px 40px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Panel Form */
+    .form-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--gray-light);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .section-divider {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--pastel-blue-dark);
+      background: var(--pastel-blue-soft);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin: 18px 0 12px;
+    }
+
+    .section-divider:first-child {
+      margin-top: 0;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gray-dark);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background-color: #ffffff;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--pastel-blue-dark);
+      box-shadow: 0 0 0 3px var(--pastel-blue-soft);
+    }
+
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 0.83rem;
+      color: var(--gray-muted);
+      cursor: pointer;
+    }
+
+    .checkbox-inline input {
+      width: auto;
+      cursor: pointer;
+    }
+
+    .asset-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--gray-muted);
+    }
+
+    .asset-box input[type="file"] {
+      margin-top: 5px;
+      font-size: 0.8rem;
+      width: 100%;
+    }
+
+    .btn-reset-asset {
+      margin-top: 6px;
+      background: #e2e8f0;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: var(--gray-dark);
+    }
+
+    /* Area Preview Kertas A4 */
+    .preview-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+      padding-bottom: 20px;
+    }
+
+    .paper-a4 {
+      width: 210mm;
+      min-height: 297mm;
+      height: 297mm;
+      background-color: #ffffff;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 14mm 20mm 18mm 20mm;
+      position: relative;
+      flex-shrink: 0;
+
+      /* Aturan Mutlak Font Surat: Arial 11pt */
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+      color: #000000;
+    }
+
+    /* Kop Surat */
+    .kop-container {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .kop-img {
+      width: 100%;
+      max-height: 36mm;
+      object-fit: contain;
+      display: block;
+    }
+
+    .kop-default {
+      text-align: center;
+      border-bottom: 2.5px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 4px;
+    }
+
+    .kop-default .kementerian {
+      font-size: 10pt;
+      font-weight: bold;
+    }
+
+    .kop-default .univ {
+      font-size: 11pt;
+      font-weight: bold;
+    }
+
+    .kop-default .hima {
+      font-size: 12pt;
+      font-weight: bold;
+    }
+
+    .kop-default .alamat {
+      font-size: 8.5pt;
+    }
+
+    /* Baris Nomor & Tanggal Sejajar */
+    .header-surat-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+    }
+
+    .header-surat-table td {
+      padding: 1px 0;
+      vertical-align: top;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+    }
+
+    .col-label {
+      width: 82px;
+    }
+
+    .col-colon {
+      width: 14px;
+    }
+
+    .col-tanggal {
+      text-align: right;
+      white-space: nowrap;
+      width: 1%;
+    }
+
+    .tujuan-block {
+      margin-bottom: 14px;
+    }
+
+    .isi-paragraf {
+      text-align: justify;
+      margin-bottom: 10px;
+    }
+
+    /* Tabel Waktu Pelaksanaan (Titik dua sejajar & bold) */
+    .waktu-table {
+      border-collapse: collapse;
+      margin: 6px 0 12px 24px;
+      font-weight: bold;
+    }
+
+    .waktu-table td {
+      padding: 1.5px 0;
+      vertical-align: top;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+    }
+
+    .waktu-label {
+      width: 110px;
+    }
+
+    .waktu-colon {
+      width: 15px;
+    }
+
+    /* Tanda Tangan Utama */
+    .ttd-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 26px;
+    }
+
+    .ttd-table td {
+      width: 50%;
+      vertical-align: top;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+    }
+
+    .ttd-space {
+      height: 62px;
+    }
+
+    .nama-ttd {
+      text-decoration: underline;
+    }
+
+    /* Lampiran Dosen Pembimbing */
+    .lampiran-header {
+      margin-bottom: 16px;
+    }
+
+    .lampiran-meta {
+      border-collapse: collapse;
+      margin-top: 4px;
+    }
+
+    .lampiran-meta td {
+      padding: 1px 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+    }
+
+    .judul-kesediaan {
+      text-align: center;
+      font-weight: bold;
+      text-decoration: underline;
+      margin: 18px 0 16px;
+    }
+
+    .dosen-table {
+      border-collapse: collapse;
+      margin: 10px 0 14px 20px;
+    }
+
+    .dosen-table td {
+      padding: 2px 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+    }
+
+    .ttd-dosen-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 28px;
+    }
+
+    .ttd-dosen-box {
+      width: 240px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Pengaturan Cetak / Export PDF A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      body {
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+      }
+
+      .app-header,
+      .form-panel {
+        display: none !important;
+      }
+
+      .main-container {
+        display: block;
+        margin: 0;
+        padding: 0;
+        max-width: none;
+      }
+
+      .preview-wrapper {
+        display: block;
+        padding: 0;
+        gap: 0;
+        overflow: visible;
+      }
+
+      .paper-a4 {
+        box-shadow: none;
+        margin: 0;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .paper-a4:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="app-title">
+      <h1>Generator Surat HIMA BK FIP UPI</h1>
+      <p>Format otomatis A4 • Font Arial 11pt • Siap Cetak / Simpan PDF</p>
+    </div>
+    <button type="button" class="btn-print" onclick="window.print()">Cetak / Simpan PDF (A4)</button>
+  </header>
+
+  <main class="main-container">
+    <!-- FORM INPUT -->
+    <section class="form-panel">
+      <div class="section-divider">1. Kop & Background Surat</div>
+      <div class="asset-box">
+        <div>Upload gambar kop surat & background dari file template (otomatis tersimpan di browser):</div>
+        <label style="margin-top:6px;">Gambar Kop Surat:</label>
+        <input type="file" id="upload-kop" accept="image/*" />
+        <label style="margin-top:6px;">Gambar Background Surat (Opsional):</label>
+        <input type="file" id="upload-bg" accept="image/*" />
+        <button type="button" class="btn-reset-asset" onclick="resetAssets()">Reset Gambar</button>
+      </div>
+
+      <div class="section-divider">2. Identitas & Nomor Surat</div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="nomor-surat">Nomor Surat</label>
+          <input type="text" id="nomor-surat" placeholder="Contoh: 421" value="421" />
+        </div>
+        <div class="form-group">
+          <label for="kode-surat">Kode Surat</label>
+          <select id="kode-surat">
+            <option value="SPM">SPM</option>
+            <option value="SUD" selected>SUD</option>
+            <option value="SPB">SPB</option>
+            <option value="STG">STG</option>
+            <option value="SBA">SBA</option>
+            <option value="SPJ">SPJ</option>
+            <option value="SRD">SRD</option>
+            <option value="SPR">SPR</option>
+            <option value="SPT">SPT</option>
+            <option value="SAD">SAD</option>
+            <option value="SUL">SUL</option>
+            <option value="SPH">SPH</option>
+            <option value="SK">SK</option>
+            <option value="SKT">SKT</option>
+            <option value="SPN">SPN</option>
+            <option value="SKA">SKA</option>
+            <option value="SUS">SUS</option>
+            <option value="SBL">SBL</option>
+            <option value="SP">SP</option>
+            <option value="SPD">SPD</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="lingkup-surat">Lingkup Surat</label>
+          <select id="lingkup-surat">
+            <option value="A" selected>A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bidang-surat">Bidang</label>
+          <select id="bidang-surat">
+            <option value="A">A</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+            <option value="B3">B3</option>
+            <option value="B4" selected>B4</option>
+            <option value="B5">B5</option>
+            <option value="B6">B6</option>
+            <option value="B7">B7</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="lampiran-surat">Lampiran Surat</label>
+          <select id="lampiran-surat">
+            <option value="-" selected>-</option>
+            <option value="1 (satu) Lampiran">1 (satu) Lampiran</option>
+            <option value="2 (dua) Lampiran">2 (dua) Lampiran</option>
+            <option value="3 (tiga) Lampiran">3 (tiga) Lampiran</option>
+            <option value="4 (empat) Lampiran">4 (empat) Lampiran</option>
+            <option value="5 (lima) Lampiran">5 (lima) Lampiran</option>
+            <option value="6 (enam) Lampiran">6 (enam) Lampiran</option>
+            <option value="7 (tujuh) Lampiran">7 (tujuh) Lampiran</option>
+            <option value="8 (delapan) Lampiran">8 (delapan) Lampiran</option>
+            <option value="9 (sembilan) Lampiran">9 (sembilan) Lampiran</option>
+            <option value="10 (sepuluh) Lampiran">10 (sepuluh) Lampiran</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="tanggal-buat">Tanggal Pembuatan</label>
+          <input type="date" id="tanggal-buat" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="hal-surat">Hal</label>
+        <select id="hal-surat">
+          <option value="Undangan Kegiatan" selected>Undangan Kegiatan</option>
+          <option value="Permohonan Izin Tanda Tangan">Permohonan Izin Tanda Tangan</option>
+          <option value="Permohonan Izin Tempat">Permohonan Izin Tempat</option>
+          <option value="Permohonan Peminjaman Barang">Permohonan Peminjaman Barang</option>
+          <option value="Permohonan Izin Kegiatan">Permohonan Izin Kegiatan</option>
+          <option value="Permohonan Dosen Pembimbing">Permohonan Dosen Pembimbing</option>
+          <option value="Pemberitahuan Kegiatan">Pemberitahuan Kegiatan</option>
+          <option value="Permohonan Moderator">Permohonan Moderator</option>
+          <option value="Permohonan MC">Permohonan MC</option>
+          <option value="Permohonan Pemateri">Permohonan Pemateri</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="tujuan-surat">Tujuan Surat (Otomatis diawali "Yth.")</label>
+        <input type="text" id="tujuan-surat" placeholder="Contoh: Ketua Hima BK FIP UPI" value="Ketua Hima BK FIP UPI" />
+      </div>
+
+      <div class="section-divider">3. Isi Surat</div>
+      <div class="form-group">
+        <label for="nama-kegiatan">Nama Kegiatan (Otomatis Bold)</label>
+        <input type="text" id="nama-kegiatan" placeholder="Contoh: Friends to Grow" value="Friends to Grow" />
+        <label class="checkbox-inline">
+          <input type="checkbox" id="kegiatan-italic" checked />
+          Buat Nama Kegiatan menjadi Italic (miring)
+        </label>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="kata-kode">Kata Maksud (Kode Surat)</label>
+          <select id="kata-kode">
+            <option value="memohon">memohon</option>
+            <option value="memberitahukan" selected>memberitahukan</option>
+            <option value="Lainnya">Lainnya (Isi sendiri)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="tujuan-isi">Sapaan Tujuan Isi</label>
+          <select id="tujuan-isi">
+            <option value="Ibu">Ibu</option>
+            <option value="Bapak">Bapak</option>
+            <option value="Saudara">Saudara</option>
+            <option value="Saudari" selected>Saudari</option>
+            <option value="Saudara/i">Saudara/i</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group hidden" id="custom-kata-group">
+        <label for="custom-kata">Kata Maksud Custom</label>
+        <input type="text" id="custom-kata" placeholder="Contoh: mengajukan / menyampaikan" />
+      </div>
+
+      <div class="form-group">
+        <label for="tipe-waktu">Waktu Pelaksanaan</label>
+        <select id="tipe-waktu">
+          <option value="custom" selected>Custom (Hari/Tanggal, Waktu, Tempat)</option>
+          <option value="periode">1 Periode Masa Kepengurusan</option>
+        </select>
+      </div>
+
+      <!-- Input Waktu Custom -->
+      <div id="waktu-custom-fields">
+        <div class="form-group">
+          <label for="hari-tanggal">Hari/Tanggal</label>
+          <input type="text" id="hari-tanggal" placeholder="Contoh: Sabtu, 8 Agustus 2026" value="Sabtu, 8 Agustus 2026" />
+        </div>
+        <div class="form-group">
+          <label for="waktu-acara">Waktu</label>
+          <input type="text" id="waktu-acara" placeholder="Contoh: 08.00 – 11.15 WIB" value="08.00 – 11.15 WIB" />
+        </div>
+        <div class="form-group">
+          <label for="tempat-acara">Tempat</label>
+          <input type="text" id="tempat-acara" placeholder="Contoh: Sanggar Anak Sukahaji" value="Sanggar Anak Sukahaji" />
+        </div>
+      </div>
+
+      <!-- Input Waktu 1 Periode -->
+      <div id="waktu-periode-fields" class="hidden">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="mode-pelaksanaan">Pelaksanaan</label>
+            <select id="mode-pelaksanaan">
+              <option value="online">online</option>
+              <option value="offline" selected>offline</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tempat-periode">Lokasi Pelaksanaan (setelah kata "di")</label>
+            <input type="text" id="tempat-periode" placeholder="Contoh: Lingkungan FIP UPI" value="Lingkungan FIP UPI" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider">4. Tanda Tangan Ketua Bidang</div>
+      <div class="form-group">
+        <label for="nama-kabid">Nama Ketua Bidang</label>
+        <input type="text" id="nama-kabid" placeholder="Masukkan nama lengkap" value="Rembulan Eryani Gumilangsari" />
+      </div>
+      <div class="form-group">
+        <label for="nim-kabid">NIM Ketua Bidang</label>
+        <input type="text" id="nim-kabid" placeholder="Contoh: 2402036" value="2402036" />
+      </div>
+    </section>
+
+    <!-- PREVIEW KERTAS A4 -->
+    <section class="preview-wrapper">
+      <!-- HALAMAN 1: SURAT UTAMA -->
+      <div class="paper-a4" id="page-surat">
+        <div class="kop-container" id="kop-wrapper-1"></div>
+
+        <table class="header-surat-table">
+          <tr>
+            <td class="col-label">Nomor</td>
+            <td class="col-colon">:</td>
+            <td id="out-nomor">421/SUD/A/B4.HIMA.BK.FIP.UPI/XI/2026</td>
+            <td class="col-tanggal">Bandung, <span id="out-tanggal">27 November 2026</span></td>
+          </tr>
+          <tr>
+            <td class="col-label">Lampiran</td>
+            <td class="col-colon">:</td>
+            <td colspan="2" id="out-lampiran">-</td>
+          </tr>
+          <tr>
+            <td class="col-label">Hal</td>
+            <td class="col-colon">:</td>
+            <td colspan="2" id="out-hal">Undangan Kegiatan</td>
+          </tr>
+        </table>
+
+        <div class="tujuan-block">
+          <div>Yth. <span id="out-tujuan">Ketua Hima BK FIP UPI</span></div>
+          <div>Di Tempat</div>
+        </div>
+
+        <div style="margin-bottom: 10px;">Dengan Hormat,</div>
+
+        <div class="isi-paragraf" id="out-isi-utama"></div>
+
+        <!-- Blok Custom Waktu -->
+        <table class="waktu-table" id="out-waktu-table">
+          <tr>
+            <td class="waktu-label">hari/tanggal</td>
+            <td class="waktu-colon">:</td>
+            <td id="out-hari-tanggal">Sabtu, 8 Agustus 2026</td>
+          </tr>
+          <tr>
+            <td class="waktu-label">waktu</td>
+            <td class="waktu-colon">:</td>
+            <td id="out-waktu">08.00 – 11.15 WIB</td>
+          </tr>
+          <tr>
+            <td class="waktu-label">tempat</td>
+            <td class="waktu-colon">:</td>
+            <td id="out-tempat">Sanggar Anak Sukahaji</td>
+          </tr>
+        </table>
+
+        <div class="isi-paragraf" id="out-penutup">
+          Demikian surat undangan ini kami sampaikan. Atas perhatian dan kerjasama yang diberikan, kami ucapkan terima kasih.
+        </div>
+
+        <table class="ttd-table">
+          <tr>
+            <td>
+              <div>Ketua Himpunan,</div>
+              <div class="ttd-space"></div>
+              <div class="nama-ttd">Patra Kumara Andhika</div>
+              <div>2509985</div>
+            </td>
+            <td style="padding-left: 40px;">
+              <div id="out-jabatan-kanan">Ketua Bidang,</div>
+              <div class="ttd-space"></div>
+              <div class="nama-ttd" id="out-nama-kabid">Rembulan Eryani Gumilangsari</div>
+              <div id="out-nim-kabid">2402036</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- HALAMAN 2: LAMPIRAN DOSEN PEMBIMBING (MUNCUL OTOMATIS JIKA HAL = PERMOHONAN DOSEN PEMBIMBING) -->
+      <div class="paper-a4 hidden" id="page-lampiran-dosen">
+        <div class="kop-container" id="kop-wrapper-2"></div>
+
+        <div class="lampiran-header">
+          <div>Lampiran I Surat Permohonan Kesediaan Dosen Pembimbing</div>
+          <table class="lampiran-meta">
+            <tr>
+              <td class="col-label">Nomor</td>
+              <td class="col-colon">:</td>
+              <td id="lamp-nomor"></td>
+            </tr>
+            <tr>
+              <td class="col-label">Tanggal</td>
+              <td class="col-colon">:</td>
+              <td id="lamp-tanggal"></td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="judul-kesediaan">SURAT KESEDIAAN</div>
+
+        <div class="isi-paragraf">
+          Merujuk kepada surat nomor <span id="lamp-nomor-body"></span> perihal permohonan menjadi Dosen Pembimbing. Maka, yang bertandatangan dibawah ini:
+        </div>
+
+        <table class="dosen-table">
+          <tr>
+            <td class="col-label">Nama</td>
+            <td class="col-colon">:</td>
+            <td>Dr. Ibrahim Al Hakim, M.Pd.</td>
+          </tr>
+          <tr>
+            <td class="col-label">Jabatan</td>
+            <td class="col-colon">:</td>
+            <td>Dosen Kemahasiswaan</td>
+          </tr>
+          <tr>
+            <td class="col-label">NIPT</td>
+            <td class="col-colon">:</td>
+            <td>920240819890506101</td>
+          </tr>
+        </table>
+
+        <div class="isi-paragraf">
+          Menyatakan bersedia menjadi Dosen Pembimbing dalam kegiatan <span id="lamp-kegiatan"></span> yang diselenggarakan oleh Pengurus Hima BK FIP UPI.
+        </div>
+
+        <div class="ttd-dosen-wrap">
+          <div class="ttd-dosen-box">
+            <div>Dosen Kemahasiswaan,</div>
+            <div class="ttd-space"></div>
+            <div>Dr. Ibrahim Al Hakim, M.Pd.</div>
+            <div>NIPT. 920240819890506101</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const bidangMap = {
+      A: "Badan Pengurus Harian",
+      B1: "Bidang Pengembangan Sumber Daya Organisasi",
+      B2: "Bidang Kerohanian",
+      B3: "Bidang Pendidikan",
+      B4: "Bidang Sosial dan Politik",
+      B5: "Bidang Pengembangan Minat dan Bakat",
+      B6: "Bidang Komunikasi dan Informasi",
+      B7: "Bidang Kewirausahaan"
+    };
+
+    const bulanIndo = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    const bulanRomawi = [
+      "I", "II", "III", "IV", "V", "VI",
+      "VII", "VIII", "IX", "X", "XI", "XII"
+    ];
+
+    // Set tanggal hari ini secara otomatis
+    const dateInput = document.getElementById("tanggal-buat");
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    dateInput.value = `${yyyy}-${mm}-${dd}`;
+
+    // Sinkronisasi otomatis kata kerja berdasarkan kode surat
+    document.getElementById("kode-surat").addEventListener("change", function () {
+      const kataSelect = document.getElementById("kata-kode");
+      if (this.value === "SPM") {
+        kataSelect.value = "memohon";
+      } else if (this.value === "SUD" || this.value === "SPB") {
+        kataSelect.value = "memberitahukan";
+      }
+      toggleCustomKata();
+      updateSurat();
+    });
+
+    // Otomatis atur lampiran & kode jika Hal = Permohonan Dosen Pembimbing
+    document.getElementById("hal-surat").addEventListener("change", function () {
+      const lampSelect = document.getElementById("lampiran-surat");
+      if (this.value === "Permohonan Dosen Pembimbing") {
+        if (lampSelect.value === "-") {
+          lampSelect.value = "1 (satu) Lampiran";
+        }
+        document.getElementById("kode-surat").value = "SPM";
+        document.getElementById("kata-kode").value = "memohon";
+        toggleCustomKata();
+      }
+      updateSurat();
+    });
+
+    function toggleCustomKata() {
+      const isCustom = document.getElementById("kata-kode").value === "Lainnya";
+      document.getElementById("custom-kata-group").classList.toggle("hidden", !isCustom);
+    }
+
+    document.getElementById("kata-kode").addEventListener("change", () => {
+      toggleCustomKata();
+      updateSurat();
+    });
+
+    document.getElementById("tipe-waktu").addEventListener("change", function () {
+      const isCustom = this.value === "custom";
+      document.getElementById("waktu-custom-fields").classList.toggle("hidden", !isCustom);
+      document.getElementById("waktu-periode-fields").classList.toggle("hidden", isCustom);
+      updateSurat();
+    });
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateSurat() {
+      // 1. Tanggal & Nomor Surat
+      const rawDate = dateInput.value ? new Date(dateInput.value + "T00:00:00") : new Date();
+      const tgl = rawDate.getDate();
+      const blnIdx = rawDate.getMonth();
+      const thn = rawDate.getFullYear();
+
+      const tanggalLengkap = `${tgl} ${bulanIndo[blnIdx]} ${thn}`;
+      const romawi = bulanRomawi[blnIdx];
+
+      const noUrut = document.getElementById("nomor-surat").value.trim() || "...";
+      const kode = document.getElementById("kode-surat").value;
+      const lingkup = document.getElementById("lingkup-surat").value;
+      const bidangKode = document.getElementById("bidang-surat").value;
+
+      const nomorLengkap = `${noUrut}/${kode}/${lingkup}/${bidangKode}.HIMA.BK.FIP.UPI/${romawi}/${thn}`;
+
+      document.getElementById("out-nomor").textContent = nomorLengkap;
+      document.getElementById("out-tanggal").textContent = tanggalLengkap;
+      document.getElementById("out-lampiran").textContent = document.getElementById("lampiran-surat").value;
+
+      const hal = document.getElementById("hal-surat").value;
+      document.getElementById("out-hal").textContent = hal;
+      document.getElementById("out-tujuan").textContent = document.getElementById("tujuan-surat").value.trim() || "...";
+
+      // 2. Nama Kegiatan (Selalu Bold, Italic opsional)
+      const namaKegiatanRaw = escapeHtml(document.getElementById("nama-kegiatan").value.trim() || "(Nama Kegiatan)");
+      const isItalic = document.getElementById("kegiatan-italic").checked;
+      const kegiatanFormatted = isItalic
+        ? `<strong><em>${namaKegiatanRaw}</em></strong>`
+        : `<strong>${namaKegiatanRaw}</strong>`;
+
+      // 3. Nama Bidang (Tidak Bold)
+      const namaBidang = bidangMap[bidangKode];
+
+      // 4. Maksud Surat (Selalu Bold)
+      const kataSelect = document.getElementById("kata-kode").value;
+      const kataKerja = kataSelect === "Lainnya"
+        ? escapeHtml(document.getElementById("custom-kata").value.trim() || "...")
+        : kataSelect;
+      const tujuanIsi = document.getElementById("tujuan-isi").value;
+
+      const tipeWaktu = document.getElementById("tipe-waktu").value;
+      const tempatInput = tipeWaktu === "custom"
+        ? (document.getElementById("tempat-acara").value.trim() || "...")
+        : (document.getElementById("tempat-periode").value.trim() || "...");
+
+      let maksudFrasa = "";
+      switch (hal) {
+        case "Undangan Kegiatan":
+          maksudFrasa = `untuk berkenan menghadiri kegiatan tersebut`;
+          break;
+        case "Permohonan Izin Tanda Tangan":
+          maksudFrasa = `untuk berkenan memberikan tanda tangan pada sertifikat di kegiatan tersebut`;
+          break;
+        case "Permohonan Izin Tempat":
+          maksudFrasa = `untuk berkenan memberikan izin untuk meminjam ${escapeHtml(tempatInput)} untuk penyelenggaraan kegiatan`;
+          break;
+        case "Permohonan Peminjaman Barang":
+          maksudFrasa = `untuk meminjam barang dengan data terlampir untuk keperluan penyelenggaraan kegiatan`;
+          break;
+        case "Permohonan Izin Kegiatan":
+          maksudFrasa = `untuk menyelenggarakan kegiatan tersebut`;
+          break;
+        case "Permohonan Dosen Pembimbing":
+          maksudFrasa = `untuk ketersediaannya menjadi pembimbing dalam kegiatan tersebut`;
+          break;
+        case "Pemberitahuan Kegiatan":
+          // Khusus Pemberitahuan Kegiatan: tanpa kata "untuk"
+          maksudFrasa = `bahwa akan dilaksanakannya kegiatan tersebut`;
+          break;
+        case "Permohonan Moderator":
+          maksudFrasa = `untuk berkenan menjadi moderator sebagai penunjang keberlangsungan kegiatan`;
+          break;
+        case "Permohonan MC":
+          maksudFrasa = `untuk berkenan menjadi MC sebagai penunjang keberlangsungan kegiatan`;
+          break;
+        case "Permohonan Pemateri":
+          maksudFrasa = `untuk berkenan menghadiri kegiatan tersebut sekaligus menjadi pemateri kegiatan`;
+          break;
+      }
+
+      const maksudBold = `<strong>${kataKerja} kepada ${tujuanIsi} ${maksudFrasa}</strong>.`;
+
+      // 5. Kalimat Pembuka + Waktu Pelaksanaan
+      const outIsi = document.getElementById("out-isi-utama");
+      const outWaktuTable = document.getElementById("out-waktu-table");
+
+      if (tipeWaktu === "custom") {
+        outIsi.innerHTML = `Sehubungan dengan akan diadakannya ${kegiatanFormatted}, kami selaku ${namaBidang} Himpunan Mahasiswa Bimbingan dan Konseling Program Studi Bimbingan dan Konseling (Hima BK) bermaksud ${maksudBold} Adapun acara akan dilaksanakan pada:`;
+        outWaktuTable.classList.remove("hidden");
+
+        document.getElementById("out-hari-tanggal").textContent = document.getElementById("hari-tanggal").value.trim() || "-";
+        document.getElementById("out-waktu").textContent = document.getElementById("waktu-acara").value.trim() || "-";
+        document.getElementById("out-tempat").textContent = document.getElementById("tempat-acara").value.trim() || "-";
+      } else {
+        const mode = document.getElementById("mode-pelaksanaan").value;
+        const lokasiPeriode = escapeHtml(document.getElementById("tempat-periode").value.trim() || "...");
+        outIsi.innerHTML = `Sehubungan dengan akan diadakannya ${kegiatanFormatted}, kami selaku ${namaBidang} Himpunan Mahasiswa Bimbingan dan Konseling Program Studi Bimbingan dan Konseling (Hima BK) bermaksud ${maksudBold} Adapun acara akan dilaksanakan selama satu periode masa kepengurusan dan tempat kegiatan dilaksanakan <strong><em>${mode}</em></strong> di <strong>${lokasiPeriode}</strong>.`;
+        outWaktuTable.classList.add("hidden");
+      }
+
+      // 6. Kalimat Penutup menyesuaikan jenis surat
+      let jenisPenutup = "permohonan";
+      if (hal.toLowerCase().includes("undangan")) jenisPenutup = "undangan";
+      else if (hal.toLowerCase().includes("pemberitahuan")) jenisPenutup = "pemberitahuan";
+
+      document.getElementById("out-penutup").textContent =
+        `Demikian surat ${jenisPenutup} ini kami sampaikan. Atas perhatian dan kerjasama yang diberikan, kami ucapkan terima kasih.`;
+
+      // 7. TTD Ketua Bidang
+      document.getElementById("out-nama-kabid").textContent = document.getElementById("nama-kabid").value.trim() || "Nama Ketua Bidang";
+      document.getElementById("out-nim-kabid").textContent = document.getElementById("nim-kabid").value.trim() || "NIM ...";
+
+      // 8. Halaman Lampiran Dosen Pembimbing
+      const pageLampiran = document.getElementById("page-lampiran-dosen");
+      if (hal === "Permohonan Dosen Pembimbing") {
+        pageLampiran.classList.remove("hidden");
+        document.getElementById("lamp-nomor").textContent = nomorLengkap;
+        document.getElementById("lamp-tanggal").textContent = tanggalLengkap;
+        document.getElementById("lamp-nomor-body").textContent = nomorLengkap;
+        document.getElementById("lamp-kegiatan").innerHTML = kegiatanFormatted;
+      } else {
+        pageLampiran.classList.add("hidden");
+      }
+    }
+
+    // Event listener ke semua input & select
+    document.querySelectorAll(".form-panel input, .form-panel select").forEach((el) => {
+      if (el.type !== "file") {
+        el.addEventListener("input", updateSurat);
+        el.addEventListener("change", updateSurat);
+      }
+    });
+
+    // Penyimpanan Kop Surat & Background di LocalStorage
+    function renderAssets() {
+      const savedKop = localStorage.getItem("himabk_kop_img");
+      const savedBg = localStorage.getItem("himabk_bg_img");
+
+      const defaultKopHtml = `
+        <div class="kop-default">
+          <div class="kementerian">KEMENTERIAN PENDIDIKAN TINGGI, SAINS, DAN TEKNOLOGI</div>
+          <div class="univ">UNIVERSITAS PENDIDIKAN INDONESIA • FAKULTAS ILMU PENDIDIKAN</div>
+          <div class="hima">HIMPUNAN MAHASISWA BIMBINGAN DAN KONSELING (HIMA BK)</div>
+          <div class="alamat">Sekretariat: Gedung PKM Lt. 2 Jl. Dr. Setiabudhi No. 229 Bandung 40154</div>
+        </div>
+      `;
+
+      const kopHtml = savedKop ? `<img src="${savedKop}" class="kop-img" alt="Kop Surat" />` : defaultKopHtml;
+      document.getElementById("kop-wrapper-1").innerHTML = kopHtml;
+      document.getElementById("kop-wrapper-2").innerHTML = kopHtml;
+
+      document.querySelectorAll(".paper-a4").forEach((paper) => {
+        paper.style.backgroundImage = savedBg ? `url('${savedBg}')` : "none";
+      });
+    }
+
+    document.getElementById("upload-kop").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        localStorage.setItem("himabk_kop_img", ev.target.result);
+        renderAssets();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("upload-bg").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        localStorage.setItem("himabk_bg_img", ev.target.result);
+        renderAssets();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function resetAssets() {
+      localStorage.removeItem("himabk_kop_img");
+      localStorage.removeItem("himabk_bg_img");
+      document.getElementById("upload-kop").value = "";
+      document.getElementById("upload-bg").value = "";
+      renderAssets();
+    }
+
+    // Inisialisasi awal
+    renderAssets();
+    updateSurat();
+  </script>
+</body>
+</html>
